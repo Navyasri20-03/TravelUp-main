@@ -1,0 +1,313 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+}
+
+.theme-orange {
+    background-color: #f97316;
+}
+
+.theme-text-orange {
+    color: #f97316;
+}
+
+/* --- NEW STYLES FOR SMOOTH FADE TRANSITION --- */
+#search-content-wrapper {
+    transition: opacity 0.15s ease-in-out;
+}
+
+#search-content-wrapper.fading {
+    opacity: 0;
+}
+
+/* --- END NEW STYLES --- */
+
+
+/* Styles for the animated return date field */
+.collapsible-field {
+    display: grid;
+    grid-template-rows: 0fr;
+    /* Starts collapsed */
+    transition: grid-template-rows 0.4s ease-in-out;
+}
+
+.collapsible-field>div {
+    overflow: hidden;
+}
+
+.collapsible-field.expanded {
+    grid-template-rows: 1fr;
+    /* Expands to full height */
+}
+
+.card-hover-effect {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.card-hover-effect:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #fdba74;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #f97316;
+}
+
+.flatpickr-day.selected {
+    background: #f97316;
+    border-color: #f97316;
+}
+
+/* Animation styles */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Modal styles */
+.modal {
+    transition: opacity 0.25s ease;
+}
+
+.modal-content {
+    transition: transform 0.25s ease;
+}
+
+/* Autocomplete styles */
+.autocomplete-results {
+    position: absolute;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-top: none;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 99;
+    width: 100%;
+    border-radius: 0 0 0.5rem 0.5rem;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.autocomplete-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+}
+
+.autocomplete-item:hover {
+    background-color: #f1f5f9;
+}
+
+/* Tab animation */
+.search-tab {
+    position: relative;
+    transition: color 0.3s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.search-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #f97316;
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.search-tab.active-tab {
+    color: #f97316;
+}
+
+.search-tab.active-tab::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* Hotel Form Animation */
+.collapsible-section {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s ease-in-out;
+}
+
+.collapsible-section>div {
+    overflow: hidden;
+}
+
+.collapsible-section.expanded {
+    grid-template-rows: 1fr;
+}
+
+/* Click animation */
+.clickable {
+    transition: transform 0.1s ease;
+}
+
+.clickable:active {
+    transform: scale(0.97);
+}
+
+/* Hide scrollbar */
+.hide-scrollbar {
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE 10+ */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari, Opera */
+}
+
+.h-10 {
+    height: 40px;
+}
+
+/* Toast */
+#toast-container .toast {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    animation: slideInDown 0.5s ease-out forwards;
+    opacity: 0;
+}
+
+#toast-container .toast.fade-out {
+    animation: fadeOut 0.5s ease-in forwards;
+}
+
+/* Styling for Error Toasts */
+#toast-container .toast-error {
+    background-color: #fef2f2;
+    /* Red-50 */
+    border: 1px solid #fecaca;
+    /* Red-200 */
+    color: #b91c1c;
+    /* Red-800 */
+}
+
+/* Styling for Success Toasts */
+#toast-container .toast-success {
+    background-color: #f0fdf4;
+    /* Green-50 */
+    border: 1px solid #bbf7d0;
+    /* Green-200 */
+    color: #166534;
+    /* Green-800 */
+}
+
+#toast-container .toast .icon {
+    flex-shrink: 0;
+    margin-right: 0.75rem;
+}
+
+#toast-container .toast .message {
+    font-size: 0.875rem;
+    /* 14px */
+    font-weight: 500;
+}
+
+
+/* Keyframe Animations */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        /* Start above its final position and fully transparent */
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    to {
+        /* End at its natural position and fully opaque */
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Example of how to use it on an element */
+.my-element {
+    animation: slideInDown 0.3s ease-out forwards;
+}
+
+/* In style.css */
+
+/* --- FIX: Added missing form input styles (Standard CSS) --- */
+.form-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db; /* Corresponds to border-gray-300 */
+    border-radius: 0.5rem;    /* Corresponds to rounded-lg */
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.form-input:focus {
+    border-color: #f97316;     /* Corresponds to focus:border-orange-500 */
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.3); /* Simulates focus:ring-orange-500 */
+    outline: none;
+}
+
+/* --- FIX: Improved Cancel Button styling (Standard CSS) --- */
+#cancel-payment-btn {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    font-size: 0.875rem;
+    color: #6b7280;          /* Corresponds to text-gray-500 */
+    border-radius: 0.5rem;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, text-decoration 0.2s ease-in-out;
+}
+
+#cancel-payment-btn:hover {
+    background-color: #f3f4f6; /* Corresponds to hover:bg-gray-100 */
+    text-decoration: underline;
+}

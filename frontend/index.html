@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelUp - Your Bridge to Seamless Travel</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+</head>
+
+<body class="text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold theme-text-orange flex items-center">
+                <img src="images/logo.png" alt="TravelUp Logo" class="h-10 mr-2">
+                <span>TravelUp</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-8 font-medium text-gray-600">
+                <a href="#home" class="hover:theme-text-orange transition clickable">Home</a>
+                <a href="#planner" class="hover:theme-text-orange transition clickable">Trip Planner</a>
+                <a href="#destinations" class="hover:theme-text-orange transition clickable">Destinations</a>
+                <a href="#deals" class="hover:theme-text-orange transition clickable">Deals</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-4">
+                <div class="relative">
+                    <button id="user-menu-button"
+                        class="p-2 rounded-full hover:bg-gray-100 transition focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500">
+                        <svg class="w-7 h-7 text-gray-600" viewBox="0 0 24 24" fill="currentColor"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                    </button>
+                    <div id="user-menu-dropdown"
+                        class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-20">
+                        <div id="dropdown-logged-out">
+                            <button id="signin-btn"
+                                class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition">Sign
+                                In</button>
+                            <button id="signup-btn"
+                                class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition">Sign
+                                Up</button>
+                        </div>
+                        <div id="dropdown-logged-in" class="hidden">
+                            <div class="px-4 py-2 border-b">
+                                <p class="text-sm text-gray-800 font-semibold" id="username-display">Welcome</p>
+                            </div>
+                            <a href="my-account.html" id="my-account-btn"
+                                class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition">
+                                My Account
+                            </a>
+                            <button id="my-trips-btn"
+                                class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition">My
+                                Trips</button>
+                            <button id="my-bookings-btn"
+                                class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition">My
+                                Bookings</button>
+                            <button id="logout-btn"
+                                class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="md:hidden" id="mobile-menu-button">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7">
+                    </path>
+                </svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#home" class="block py-2 text-gray-600 hover:theme-text-orange transition">Home</a>
+            <a href="#planner" class="block py-2 text-gray-600 hover:theme-text-orange transition">Trip Planner</a>
+            <a href="#destinations" class="block py-2 text-gray-600 hover:theme-text-orange transition">Destinations</a>
+            <a href="#deals" class="block py-2 text-gray-600 hover:theme-text-orange transition">Deals</a>
+            <div id="logged-out-nav-mobile">
+                <div class="border-t my-2"></div>
+                <button id="signin-btn-mobile"
+                    class="block w-full text-left py-2 text-gray-600 hover:theme-text-orange transition">Sign
+                    In</button>
+                <button id="signup-btn-mobile"
+                    class="block w-full text-left py-2 text-gray-600 hover:theme-text-orange transition">Sign
+                    Up</button>
+            </div>
+            <div id="logged-in-nav-mobile" class="hidden">
+                <div class="border-t my-2"></div>
+                <span id="username-display-mobile" class="block py-2 font-medium text-gray-800">Welcome, User</span>
+                <button id="my-account-btn-mobile"
+                    class="block w-full text-left py-2 text-gray-600 hover:theme-text-orange transition">My
+                    Account</button>
+                <button id="my-trips-btn-mobile"
+                    class="block w-full text-left py-2 text-gray-600 hover:theme-text-orange transition">My
+                    Trips</button>
+                <button id="logout-btn-mobile"
+                    class="block w-full text-left py-2 text-gray-600 hover:theme-text-orange transition">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="search" class="bg-orange-50 py-16 md:py-24">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 animate-fade-in-down">Find Your Next
+                    Adventure</h2>
+                <p class="text-lg text-gray-600 mb-10 max-w-2xl mx-auto">Real-time price comparisons for buses, trains,
+                    flights, and hotels.</p>
+                <div id="search-container" class="bg-white p-6 rounded-xl shadow-lg max-w-5xl mx-auto">
+                    <div class="relative">
+                        <div class="flex border-b mb-6 overflow-x-auto hide-scrollbar items-center">
+                            <button class="search-tab active-tab text-lg font-semibold py-3 px-6 whitespace-nowrap"
+                                data-type="bus"><span class="inline-block mr-2">🚌</span>Buses</button>
+                            <button class="search-tab text-lg font-semibold py-3 px-6 text-gray-500 whitespace-nowrap"
+                                data-type="train"><span class="inline-block mr-2">🚂</span>Trains</button>
+                            <button class="search-tab text-lg font-semibold py-3 px-6 text-gray-500 whitespace-nowrap"
+                                data-type="flight"><span class="inline-block mr-2">✈️</span>Flights</button>
+                            <button class="search-tab text-lg font-semibold py-3 px-6 text-gray-500 whitespace-nowrap"
+                                data-type="hotel"><span class="inline-block mr-2">🏨</span>Hotels</button>
+                        </div>
+                        <div
+                            class="absolute top-0 right-0 h-full w-8 bg-gradient-to-l from-white pointer-events-none md:hidden">
+                        </div>
+                    </div>
+                    <div id="search-content-wrapper" class="text-left">
+                        <form id="bus-search-form" class="search-form space-y-4">
+                            <div class="flex justify-start items-center space-x-6 mb-4">
+                                <div class="flex items-center"><input id="one-way-bus" name="trip-type" type="radio"
+                                        value="one-way"
+                                        class="h-4 w-4 text-orange-600 border-gray-300 focus:ring-orange-500"
+                                        checked><label for="one-way-bus" class="ml-2 block text-sm text-gray-900">One
+                                        Way</label></div>
+                                <div class="flex items-center"><input id="round-trip-bus" name="trip-type" type="radio"
+                                        value="round-trip"
+                                        class="h-4 w-4 text-orange-600 border-gray-300 focus:ring-orange-500"><label
+                                        for="round-trip-bus" class="ml-2 block text-sm text-gray-900">Round Trip</label>
+                                </div>
+                            </div>
+                            <div class="space-y-4 md:space-y-0 md:grid md:grid-cols-12 md:gap-3 items-center">
+                                <div class="md:col-span-3 relative"><input type="text" id="from-bus"
+                                        placeholder="From: Source Point"
+                                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500 autocomplete-input">
+                                    <div class="autocomplete-results hidden"></div>
+                                </div>
+                                <div class="md:col-span-3 relative"><input type="text" id="to-bus"
+                                        placeholder="To: Destination Point"
+                                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500 autocomplete-input">
+                                    <div class="autocomplete-results hidden"></div>
+                                </div>
+                                <div class="md:col-span-2"><input type="text" id="date-bus" placeholder="Departure Date"
+                                        class="w-full p-3 border border-gray-300 rounded-lg bg-white"></div>
+                                <div class="return-date-wrapper md:col-span-2 collapsible-field">
+                                    <div>
+                                        <input type="text" placeholder="Return Date"
+                                            class="return-date w-full p-3 border border-gray-300 rounded-lg bg-white">
+                                    </div>
+                                </div>
+                                <button type="submit"
+                                    class="md:col-span-2 w-full theme-orange text-white font-bold p-3 rounded-lg text-lg hover:bg-orange-600 transition shadow clickable">Search</button>
+                            </div>
+                        </form>
+                        <form id="train-search-form" class="search-form hidden space-y-4">
+                            <div class="flex justify-start items-center space-x-6 mb-4">
+                                <div class="flex items-center"><input id="one-way-train" name="trip-type" type="radio"
+                                        value="one-way"
+                                        class="h-4 w-4 text-orange-600 border-gray-300 focus:ring-orange-500"
+                                        checked><label for="one-way-train" class="ml-2 block text-sm text-gray-900">One
+                                        Way</label></div>
+                                <div class="flex items-center"><input id="round-trip-train" name="trip-type"
+                                        type="radio" value="round-trip"
+                                        class="h-4 w-4 text-orange-600 border-gray-300 focus:ring-orange-500"><label
+                                        for="round-trip-train" class="ml-2 block text-sm text-gray-900">Round
+                                        Trip</label></div>
+                            </div>
+                            <div class="space-y-4 md:space-y-0 md:grid md:grid-cols-12 md:gap-3 items-center">
+                                <div class="md:col-span-3 relative"><input type="text" id="from-train"
+                                        placeholder="From: Source Station"
+                                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500 autocomplete-input">
+                                    <div class="autocomplete-results hidden"></div>
+                                </div>
+                                <div class="md:col-span-3 relative"><input type="text" id="to-train"
+                                        placeholder="To: Destination Station"
+                                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500 autocomplete-input">
+                                    <div class="autocomplete-results hidden"></div>
+                                </div>
+                                <div class="md:col-span-2"><input type="text" id="date-train"
+                                        placeholder="Departure Date"
+                                        class="w-full p-3 border border-gray-300 rounded-lg bg-white"></div>
+                                <div class="return-date-wrapper md:col-span-2 collapsible-field">
+                                    <div>
+                                        <input type="text" placeholder="Return Date"
+                                            class="return-date w-full p-3 border border-gray-300 rounded-lg bg-white">
+                                    </div>
+                                </div>
+                                <button type="submit"
+                                    class="md:col-span-2 w-full theme-orange text-white font-bold p-3 rounded-lg text-lg hover:bg-orange-600 transition shadow clickable">Search</button>
+                            </div>
+                        </form>
+                        <form id="flight-search-form" class="search-form hidden space-y-4">
+                            <div class="flex justify-start items-center space-x-6 mb-4">
+                                <div class="flex items-center"><input id="one-way-flight" name="trip-type" type="radio"
+                                        value="one-way"
+                                        class="h-4 w-4 text-orange-600 border-gray-300 focus:ring-orange-500"
+                                        checked><label for="one-way-flight" class="ml-2 block text-sm text-gray-900">One
+                                        Way</label></div>
+                                <div class="flex items-center"><input id="round-trip-flight" name="trip-type"
+                                        type="radio" value="round-trip"
+                                        class="h-4 w-4 text-orange-600 border-gray-300 focus:ring-orange-500"><label
+                                        for="round-trip-flight" class="ml-2 block text-sm text-gray-900">Round
+                                        Trip</label></div>
+                            </div>
+                            <div class="space-y-4 md:space-y-0 md:grid md:grid-cols-12 md:gap-3 items-center">
+                                <div class="md:col-span-3 relative"><input type="text" id="from-flight"
+                                        placeholder="From: Source Airport"
+                                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500 autocomplete-input">
+                                    <div class="autocomplete-results hidden"></div>
+                                </div>
+                                <div class="md:col-span-3 relative"><input type="text" id="to-flight"
+                                        placeholder="To: Destination Airport"
+                                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500 autocomplete-input">
+                                    <div class="autocomplete-results hidden"></div>
+                                </div>
+                                <div class="md:col-span-3"><input type="text" id="date-flight"
+                                        placeholder="Departure Date"
+                                        class="w-full p-3 border border-gray-300 rounded-lg bg-white"></div>
+                                <div class="return-date-wrapper md:col-span-3 collapsible-field">
+                                    <div>
+                                        <input type="text" id="return-date-flight" placeholder="Return Date"
+                                            class="return-date w-full p-3 border border-gray-300 rounded-lg bg-white">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-4 md:space-y-0 md:grid md:grid-cols-12 md:gap-3 items-center pt-3">
+                                <div class="md:col-span-3"><label for="adults-flight"
+                                        class="block text-sm font-medium text-gray-700">Adults (12+)</label><input
+                                        type="number" id="adults-flight" value="1" min="1"
+                                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500">
+                                </div>
+                                <div class="md:col-span-3"><label for="children-flight"
+                                        class="block text-sm font-medium text-gray-700">Children (2-12)</label><input
+                                        type="number" id="children-flight" value="0" min="0"
+                                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500">
+                                </div>
+                                <div class="md:col-span-3"><label for="infants-flight"
+                                        class="block text-sm font-medium text-gray-700">Infants (&lt;2)</label><input
+                                        type="number" id="infants-flight" value="0" min="0"
+                                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500">
+                                </div>
+                                <div class="md:col-span-3 self-end"><button type="submit"
+                                        class="w-full theme-orange text-white font-bold p-3 rounded-lg text-lg hover:bg-orange-600 transition shadow clickable">Search</button>
+                                </div>
+                            </div>
+                        </form>
+                        <form id="hotel-search-form" class="search-form hidden space-y-4">
+                            <div class="space-y-4 md:space-y-0 md:grid md:grid-cols-12 md:gap-3 items-end">
+                                <div class="md:col-span-4 relative"><label for="location-hotel"
+                                        class="block text-sm font-medium text-gray-700">Location</label><input
+                                        type="text" id="location-hotel" placeholder="Enter City or Location"
+                                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500 autocomplete-input">
+                                    <div class="autocomplete-results hidden"></div>
+                                </div>
+                                <div class="md:col-span-2"><label for="check-in"
+                                        class="block text-sm font-medium text-gray-700">Check-in</label><input
+                                        type="text" id="check-in" placeholder="Check-in Date"
+                                        class="w-full p-3 border border-gray-300 rounded-lg bg-white"></div>
+                                <div class="md:col-span-2"><label for="check-out"
+                                        class="block text-sm font-medium text-gray-700">Check-out</label><input
+                                        type="text" id="check-out" placeholder="Check-out Date"
+                                        class="w-full p-3 border border-gray-300 rounded-lg bg-white"></div>
+                                <div class="md:col-span-1"><label for="adults-hotel"
+                                        class="block text-sm font-medium text-gray-700">Adults</label><input
+                                        type="number" id="adults-hotel" value="2" min="1"
+                                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500">
+                                </div>
+                                <div class="md:col-span-1"><label for="children-hotel"
+                                        class="block text-sm font-medium text-gray-700">Child</label><input
+                                        type="number" id="children-hotel" value="0" min="0"
+                                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500">
+                                </div>
+                                <button type="submit"
+                                    class="md:col-span-2 w-full theme-orange text-white font-bold p-3 rounded-lg text-lg hover:bg-orange-600 transition shadow clickable">Search
+                                    Hotels</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="available-bookings-section" class="py-16 bg-gray-50 hidden">
+            <div class="container mx-auto px-6">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="text-3xl font-bold text-center mb-2">Available <span id="booking-results-type"
+                            class="capitalize">Buses</span></h3>
+                    <p class="text-center text-gray-600 mb-12 max-w-xl mx-auto">Showing available tickets based on your
+                        search.</p>
+                    <button id="refresh-bookings-btn"
+                        class="flex items-center space-x-2 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 transition shadow-sm">
+                        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 4v5h5M20 20v-5h-5M20 4l-4 4M4 20l4-4"></path>
+                        </svg>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+                <div id="booking-results-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                </div>
+                <p id="no-booking-results" class="text-center text-gray-500 hidden mt-8">No results found, or the
+                    scraper is still running. Please refresh in a moment.</p>
+            </div>
+        </section>
+
+        <section id="destinations" class="py-16 bg-white fade-in-section">
+            <div class="container mx-auto px-6">
+                <h3 class="text-3xl font-bold text-center mb-2">Top Destinations</h3>
+                <p class="text-center text-gray-600 mb-12 max-w-xl mx-auto">Explore the most loved getaways. Your next
+                    adventure is just a click away.</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                    <a href="#" class="relative rounded-xl overflow-hidden card-hover-effect h-64 group clickable"><img
+                            src="images/goa.png"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                            alt="Goa beaches">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <h4 class="absolute bottom-4 left-4 text-white text-2xl font-bold">Goa</h4>
+                    </a>
+                    <a href="#" class="relative rounded-xl overflow-hidden card-hover-effect h-64 group clickable"><img
+                            src="images/manali.png"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                            alt="Manali mountains">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <h4 class="absolute bottom-4 left-4 text-white text-2xl font-bold">Manali</h4>
+                    </a>
+                    <a href="#" class="relative rounded-xl overflow-hidden card-hover-effect h-64 group clickable"><img
+                            src="images/jaipur.png"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                            alt="Jaipur palace">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <h4 class="absolute bottom-4 left-4 text-white text-2xl font-bold">Jaipur</h4>
+                    </a>
+                    <a href="#" class="relative rounded-xl overflow-hidden card-hover-effect h-64 group clickable"><img
+                            src="images/kerala.png"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                            alt="Kerala backwaters">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <h4 class="absolute bottom-4 left-4 text-white text-2xl font-bold">Kerala</h4>
+                    </a>
+                    <a href="#" class="relative rounded-xl overflow-hidden card-hover-effect h-64 group clickable"><img
+                            src="images/varanasi.png"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                            alt="Varanasi">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <h4 class="absolute bottom-4 left-4 text-white text-2xl font-bold">Varanasi</h4>
+                    </a>
+                    <a href="#" class="relative rounded-xl overflow-hidden card-hover-effect h-64 group clickable"><img
+                            src="images/rishikesh.png"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                            alt="Rishikesh">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <h4 class="absolute bottom-4 left-4 text-white text-2xl font-bold">Rishikesh</h4>
+                    </a>
+                    <a href="#" class="relative rounded-xl overflow-hidden card-hover-effect h-64 group clickable"><img
+                            src="images/ooty.png"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                            alt="Ooty">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <h4 class="absolute bottom-4 left-4 text-white text-2xl font-bold">Ooty</h4>
+                    </a>
+                    <a href="#" class="relative rounded-xl overflow-hidden card-hover-effect h-64 group clickable"><img
+                            src="images/darjeeling.png"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                            alt="Darjeeling">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <h4 class="absolute bottom-4 left-4 text-white text-2xl font-bold">Darjeeling</h4>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section id="deals" class="py-16 fade-in-section">
+            <div class="container mx-auto px-6">
+                <h3 class="text-3xl font-bold text-center mb-10">Exclusive Deals & Offers</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-orange-50 rounded-2xl p-6 flex flex-col items-start card-hover-effect clickable">
+                        <div class="bg-orange-200 text-orange-700 text-sm font-bold px-3 py-1 rounded-full mb-4">BUS20
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Flat 20% Off on Bus Tickets</h4>
+                        <p class="text-gray-600 mb-4">Use code BUS20 to save big on your next road trip.</p><a href="#"
+                            class="mt-auto theme-text-orange font-semibold hover:underline">Book Now &rarr;</a>
+                    </div>
+                    <div class="bg-blue-50 rounded-2xl p-6 flex flex-col items-start card-hover-effect clickable">
+                        <div class="bg-blue-200 text-blue-700 text-sm font-bold px-3 py-1 rounded-full mb-4">FLYHIGH
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Save up to ₹1500 on Flights</h4>
+                        <p class="text-gray-600 mb-4">Get instant discounts on domestic flight bookings.</p><a href="#"
+                            class="mt-auto text-blue-500 font-semibold hover:underline">Book Now &rarr;</a>
+                    </div>
+                    <div class="bg-green-50 rounded-2xl p-6 flex flex-col items-start card-hover-effect clickable">
+                        <div class="bg-green-200 text-green-700 text-sm font-bold px-3 py-1 rounded-full mb-4">STAYEASY
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">15% Off on Hotel Stays</h4>
+                        <p class="text-gray-600 mb-4">Enjoy a comfortable stay for less. Valid on select properties.</p>
+                        <a href="#" class="mt-auto text-green-500 font-semibold hover:underline">Book Now &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="planner" class="py-20 bg-white fade-in-section">
+            <div class="container mx-auto px-6">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden lg:grid lg:grid-cols-2">
+                    <div class="p-8 md:p-12">
+                        <h3 class="text-3xl font-bold mb-3">Let Us Plan Your Perfect Trip</h3>
+                        <p class="text-gray-600 mb-8">Describe your dream vacation, and our smart planner will create a
+                            personalized itinerary just for you, complete with price estimates.</p>
+                        <form id="planner-form" class="space-y-4">
+                            <div><label for="destination"
+                                    class="block text-sm font-medium text-gray-700">Destination</label><input
+                                    type="text" id="destination" placeholder="e.g., Manali, Goa, Kerala"
+                                    class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500">
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div><label for="days" class="block text-sm font-medium text-gray-700">Number of
+                                        Days</label><input type="number" id="days" placeholder="e.g., 5" min="1"
+                                        class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500">
+                                </div>
+                                <div><label for="members" class="block text-sm font-medium text-gray-700">No. of
+                                        Members</label><input type="number" id="members" placeholder="e.g., 2" min="1"
+                                        class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500">
+                                </div>
+                            </div>
+                            <div><label for="interests"
+                                    class="block text-sm font-medium text-gray-700">Interests</label><input type="text"
+                                    id="interests" placeholder="e.g., Adventure, Beaches, Food"
+                                    class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500">
+                            </div>
+                            <div>
+                                <label for="description" class="block text-sm font-medium text-gray-700">More Details
+                                    <span class="text-gray-400">(Optional)</span></label>
+                                <textarea id="description" rows="3"
+                                    placeholder="e.g., Looking for a budget-friendly trip with family, prefer vegetarian food."
+                                    class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"></textarea>
+                            </div>
+                            <button type="submit"
+                                class="w-full theme-orange text-white font-bold p-3 rounded-lg text-lg hover:bg-orange-600 transition shadow clickable">Generate
+                                Plan</button>
+                        </form>
+                    </div>
+                    <div class="bg-orange-50 p-8 md:p-12 flex flex-col">
+                        <h4 class="text-2xl font-bold mb-4">Your Personalized Itinerary</h4>
+                        <div id="plan-output" class="prose max-w-none text-gray-700 flex-grow h-96 overflow-y-auto">
+                            <div id="plan-placeholder"
+                                class="text-center text-gray-500 flex flex-col justify-center h-full">
+                                <svg class="w-16 h-16 mx-auto text-orange-200" fill="currentColor" viewBox="0 0 20 20"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd"
+                                        d="M4 2a2 2 0 00-2 2v11a3 3 0 106 0V4a2 2 0 00-2-2H4zm1 14a1 1 0 100-2 1 1 0 000 2zm5-1.75a.75.75 0 00-1.5 0V15a.75.75 0 001.5 0v-2.75zM15 4a.75.75 0 01.75-.75h.5a.75.75 0 010 1.5h-.5A.75.75 0 0115 4zM15 8a.75.75 0 01.75-.75h.5a.75.75 0 010 1.5h-.5A.75.75 0 0115 8zM15 12a.75.75 0 01.75-.75h.5a.75.75 0 010 1.5h-.5a.75.75 0 01-.75-.75z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                <p class="mt-2">Your travel plan will appear here...</p>
+                            </div>
+                        </div>
+                        <div id="save-trip-container" class="mt-4 hidden">
+                            <button id="save-trip-btn"
+                                class="w-full bg-green-500 text-white font-bold p-3 rounded-lg text-lg hover:bg-green-600 transition shadow clickable">Save
+                                This Trip</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold theme-text-orange mb-4">TravelUp</h3>
+                    <p class="text-gray-400">Your one-stop platform for hassle-free travel planning and booking. We find
+                        the best deals, so you can focus on the journey.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#search" class="text-gray-400 hover:text-white">Bookings</a></li>
+                        <li><a href="#planner" class="text-gray-400 hover:text-white">Trip Planner</a></li>
+                        <li><a href="#deals" class="text-gray-400 hover:text-white">Deals</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4"><a href="#" class="text-gray-400 hover:text-white"><svg class="w-6 h-6"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M22.46,6C21.69,6.35 20.86,6.58 20,6.69C20.88,6.16 21.56,5.32 21.88,4.31C21.05,4.81 20.13,5.16 19.16,5.36C18.37,4.5 17.26,4 16,4C13.65,4 11.73,5.92 11.73,8.29C11.73,8.63 11.77,8.96 11.84,9.28C8.28,9.09 5.11,7.38 3,4.79C2.63,5.42 2.42,6.16 2.42,6.94C2.42,8.43 3.17,9.75 4.33,10.5C3.62,10.5 2.96,10.3 2.38,10C2.38,10 2.38,10 2.38,10.03C2.38,12.11 3.86,13.85 5.82,14.24C5.46,14.34 5.08,14.39 4.69,14.39C4.42,14.39 4.15,14.36 3.89,14.31C4.43,16 6,17.26 7.89,17.29C6.43,18.45 4.58,19.13 2.56,19.13C2.22,19.13 1.88,19.11 1.54,19.07C3.44,20.29 5.7,21 8.12,21C16,21 20.33,14.46 20.33,8.79C20.33,8.6 20.33,8.42 20.32,8.23C21.16,7.63 21.88,6.87 22.46,6Z">
+                                </path>
+                            </svg></a><a href="#" class="text-gray-400 hover:text-white"><svg class="w-6 h-6"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.9,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3M17,19H15V13H17V19M13,19H11V10H13V19M9,19H7V15H9V19M19,8H5V6H19V8Z">
+                                </path>
+                            </svg></a><a href="#" class="text-gray-400 hover:text-white"><svg class="w-6 h-6"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z">
+                                </path>
+                            </svg></a></div>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-500">&copy; 2025 TravelUp. All Rights
+                Reserved.</div>
+        </div>
+    </footer>
+
+    <div id="auth-modal"
+        class="modal fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center p-4 z-[100] hidden opacity-0">
+        <div class="modal-content bg-white w-full max-w-md p-8 rounded-2xl shadow-lg transform scale-95 relative">
+            <button
+                class="modal-close absolute top-4 right-4 text-gray-400 hover:text-gray-800 text-3xl leading-none clickable">&times;</button>
+            <div id="signin-form-container">
+                <h2 class="text-2xl font-bold text-center mb-6">Sign In</h2>
+                <form id="signin-form" class="space-y-4">
+                    <div><label for="signin-email" class="block text-sm font-medium text-gray-700">Email
+                            Address</label><input type="email" id="signin-email"
+                            class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                            required></div>
+                    <div>
+                        <label for="signin-password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <div class="relative">
+                            <input type="password" id="signin-password"
+                                class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                                required>
+                            <button type="button"
+                                class="password-toggle absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-gray-700">
+                                <svg class="w-5 h-5 eye-open" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                                    </path>
+                                </svg>
+                                <svg class="w-5 h-5 eye-closed hidden" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7 1.274-4.057 5.064-7 9.542-7 .847 0 1.673.123 2.458.35M18.825 5.175A9.953 9.953 0 0121.542 12c-1.274 4.057-5.064 7-9.542 7a9.953 9.953 0 01-2.05-.208M15 12a3 3 0 11-6 0 3 3 0 016 0z">
+                                    </path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 3l18 18"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input id="remember-me" name="remember-me" type="checkbox"
+                                class="h-4 w-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                            <label for="remember-me" class="ml-2 block text-sm text-gray-900">Remember me</label>
+                        </div>
+                        <div class="text-sm">
+                            <a href="#" id="forgot-password-link"
+                                class="font-medium theme-text-orange hover:underline">Forgot Password?</a>
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="w-full theme-orange text-white font-bold p-3 rounded-lg text-lg hover:bg-orange-600 transition shadow clickable">Sign
+                        In</button>
+                </form>
+            </div>
+            <div id="signup-form-container" class="hidden">
+                <h2 class="text-2xl font-bold text-center mb-6">Create Account</h2>
+                <form id="signup-form" class="space-y-4">
+                    <div><label for="signup-name" class="block text-sm font-medium text-gray-700">Full
+                            Name</label><input type="text" id="signup-name"
+                            class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                            required></div>
+                    <div><label for="signup-email" class="block text-sm font-medium text-gray-700">Email
+                            Address</label><input type="email" id="signup-email"
+                            class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                            required></div>
+                    <div>
+                        <label for="signup-password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <div class="relative">
+                            <input type="password" id="signup-password"
+                                class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                                required>
+                            <button type="button"
+                                class="password-toggle absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-gray-700">
+                                <svg class="w-5 h-5 eye-open" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                                    </path>
+                                </svg>
+                                <svg class="w-5 h-5 eye-closed hidden" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7 1.274-4.057 5.064 7 9.542 7 .847 0 1.673.123 2.458.35M18.825 5.175A9.953 9.953 0 0121.542 12c-1.274 4.057-5.064 7-9.542 7a9.953 9.953 0 01-2.05-.208M15 12a3 3 0 11-6 0 3 3 0 016 0z">
+                                    </path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 3l18 18"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Min. 8 characters with a letter, number & symbol.</p>
+                    </div>
+                    <div>
+                        <label for="signup-password-confirm"
+                            class="block text-sm font-medium text-gray-700">Password</label>
+                        <div class="relative">
+                            <input type="password" id="signup-password-confirm"
+                                class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                                required>
+                            <button type="button"
+                                class="password-toggle absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-gray-700">
+                                <svg class="w-5 h-5 eye-open" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                                    </path>
+                                </svg>
+                                <svg class="w-5 h-5 eye-closed hidden" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7 1.274-4.057 5.064 7 9.542 7 .847 0 1.673.123 2.458.35M18.825 5.175A9.953 9.953 0 0121.542 12c-1.274 4.057-5.064 7-9.542 7a9.953 9.953 0 01-2.05-.208M15 12a3 3 0 11-6 0 3 3 0 016 0z">
+                                    </path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 3l18 18"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Min. 8 characters with a letter, number & symbol.</p>
+                    </div>
+                    <button type="submit"
+                        class="w-full theme-orange text-white font-bold p-3 rounded-lg text-lg hover:bg-orange-600 transition shadow clickable">Create
+                        Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="my-account-modal1"
+        class="modal fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center p-4 z-[100] hidden opacity-0">
+        <div
+            class="modal-content bg-white w-full max-w-lg p-8 rounded-2xl shadow-lg transform scale-95 relative max-h-[90vh] flex flex-col">
+            <button
+                class="modal-close absolute top-4 right-4 text-gray-400 hover:text-gray-800 text-3xl leading-none clickable">&times;</button>
+            <h2 class="text-2xl font-bold text-center mb-6">My Account Settings</h2>
+
+            <div class="overflow-y-auto space-y-8">
+                <form id="update-profile-form">
+                    <h3 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Update Profile</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="account-name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                            <input type="text" id="account-name"
+                                class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                                required>
+                        </div>
+                        <div>
+                            <label for="account-email" class="block text-sm font-medium text-gray-700">Email
+                                Address</label>
+                            <input type="email" id="account-email"
+                                class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                                required>
+                        </div>
+                        <button type="submit"
+                            class="w-full theme-orange text-white font-bold p-3 rounded-lg text-lg hover:bg-orange-600 transition shadow clickable">Update
+                            Profile</button>
+                    </div>
+                </form>
+
+                <form id="change-password-form">
+                    <h3 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Change Password</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="current-password" class="block text-sm font-medium text-gray-700">Current
+                                Password</label>
+                            <input type="password" id="current-password"
+                                class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                                required>
+                        </div>
+                        <div>
+                            <label for="new-password" class="block text-sm font-medium text-gray-700">New
+                                Password</label>
+                            <input type="password" id="new-password"
+                                class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                                required>
+                            <p class="text-xs text-gray-500 mt-1">Min. 8 characters with a letter, number & symbol.</p>
+                        </div>
+                        <div>
+                            <label for="confirm-new-password" class="block text-sm font-medium text-gray-700">Confirm
+                                New Password</label>
+                            <input type="password" id="confirm-new-password"
+                                class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                                required>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-gray-700 text-white font-bold p-3 rounded-lg text-lg hover:bg-gray-800 transition shadow clickable">Change
+                            Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="my-trips-modal"
+        class="modal fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center p-4 z-[100] hidden opacity-0">
+        <div
+            class="modal-content bg-white w-full max-w-3xl p-8 rounded-2xl shadow-lg transform scale-95 relative max-h-[90vh] flex flex-col">
+            <button
+                class="modal-close absolute top-4 right-4 text-gray-400 hover:text-gray-800 text-3xl leading-none clickable">&times;</button>
+            <h2 class="text-2xl font-bold text-center mb-6">My Saved Trips</h2>
+            <div id="my-trips-container" class="overflow-y-auto space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-700 border-b pb-2">My Trips</h3>
+                    <div id="my-owned-trips-container" class="space-y-4 pt-4"></div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-700 border-b pb-2">Trips Shared With Me</h3>
+                    <div id="my-collaborated-trips-container" class="space-y-4 pt-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-trip-modal"
+        class="modal fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center p-4 z-[102] hidden opacity-0">
+        <div
+            class="modal-content bg-white w-full max-w-2xl p-8 rounded-2xl shadow-lg transform scale-95 relative max-h-[90vh] flex flex-col">
+            <button
+                class="modal-close absolute top-4 right-4 text-gray-400 hover:text-gray-800 text-3xl leading-none clickable">&times;</button>
+            <div class="relative flex items-center justify-center mb-6">
+                <button id="back-to-my-trips-from-edit"
+                    class="absolute left-0 p-2 rounded-full hover:bg-gray-100 transition clickable"
+                    title="Back to My Trips">
+                    <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10 19l-7-7m0 0l7-7m-7 7h18">
+                        </path>
+                    </svg>
+                </button>
+                <h2 class="text-2xl font-bold text-center">Edit Trip</h2>
+            </div>
+
+            <form id="edit-trip-form" class="flex flex-col flex-grow overflow-hidden">
+                <div class="flex-grow overflow-y-auto space-y-4 pr-4 -mr-4">
+                    <input type="hidden" id="edit-trip-id">
+                    <div>
+                        <label for="edit-destination"
+                            class="block text-sm font-medium text-gray-700">Destination</label>
+                        <input type="text" id="edit-destination"
+                            class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                            required>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="edit-days" class="block text-sm font-medium text-gray-700">Number of
+                                Days</label>
+                            <input type="number" id="edit-days"
+                                class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                                min="1" required>
+                        </div>
+                        <div>
+                            <label for="edit-members" class="block text-sm font-medium text-gray-700">No. of
+                                Members</label>
+                            <input type="number" id="edit-members"
+                                class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                                min="1" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="edit-itinerary" class="block text-sm font-medium text-gray-700">Itinerary
+                            (Markdown)</label>
+                        <textarea id="edit-itinerary" rows="10"
+                            class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500 font-mono text-sm"
+                            placeholder="Write your itinerary here using Markdown..."></textarea>
+                    </div>
+                </div>
+                <div class="pt-6">
+                    <button type="submit"
+                        class="w-full theme-orange text-white font-bold p-3 rounded-lg text-lg hover:bg-orange-600 transition shadow clickable">Save
+                        Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="share-trip-modal"
+        class="modal fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center p-4 z-[101] hidden opacity-0">
+        <div class="modal-content bg-white w-full max-w-md p-8 rounded-2xl shadow-lg transform scale-95 relative">
+            <button
+                class="modal-close absolute top-4 right-4 text-gray-400 hover:text-gray-800 text-3xl leading-none clickable">&times;</button>
+            <div class="relative flex items-center justify-center mb-6">
+                <button id="back-to-my-trips-from-share"
+                    class="absolute left-0 p-2 rounded-full hover:bg-gray-100 transition clickable"
+                    title="Back to My Trips">
+                    <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10 19l-7-7m0 0l7-7m-7 7h18">
+                        </path>
+                    </svg>
+                </button>
+                <h2 class="text-2xl font-bold text-center">Share Trip</h2>
+            </div>
+            <form id="share-trip-form" class="space-y-4">
+                <input type="hidden" id="share-trip-id">
+                <div>
+                    <label for="share-email" class="block text-sm font-medium text-gray-700">Email Address of User to
+                        Share With</label>
+                    <input type="email" id="share-email"
+                        class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                        required>
+                </div>
+                <button type="submit"
+                    class="w-full theme-orange text-white font-bold p-3 rounded-lg text-lg hover:bg-orange-600 transition shadow clickable">Share
+                    Trip</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="forgot-password-modal"
+        class="modal fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center p-4 z-[100] hidden opacity-0">
+        <div class="modal-content bg-white w-full max-w-md p-8 rounded-2xl shadow-lg transform scale-95 relative">
+            <button
+                class="modal-close absolute top-4 right-4 text-gray-400 hover:text-gray-800 text-3xl leading-none clickable">&times;</button>
+            <h2 class="text-2xl font-bold text-center mb-6">Forgot Password</h2>
+            <form id="forgot-password-form" class="space-y-4">
+                <p class="text-sm text-gray-600">Enter your email address and we'll send you a link to reset your
+                    password.</p>
+                <div><label for="forgot-email" class="block text-sm font-medium text-gray-700">Email
+                        Address</label><input type="email" id="forgot-email"
+                        class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                        required></div>
+                <button type="submit"
+                    class="w-full theme-orange text-white font-bold p-3 rounded-lg text-lg hover:bg-orange-600 transition shadow clickable">Send
+                    Reset Link</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="reset-password-modal"
+        class="modal fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center p-4 z-[100] hidden opacity-0">
+        <div class="modal-content bg-white w-full max-w-md p-8 rounded-2xl shadow-lg transform scale-95 relative">
+            <button
+                class="modal-close absolute top-4 right-4 text-gray-400 hover:text-gray-800 text-3xl leading-none clickable">&times;</button>
+            <h2 class="text-2xl font-bold text-center mb-6">Reset Your Password</h2>
+            <form id="reset-password-form" class="space-y-4">
+                <input type="hidden" id="reset-token-input">
+                <div>
+                    <label for="reset-password" class="block text-sm font-medium text-gray-700">New Password</label>
+                    <input type="password" id="reset-password"
+                        class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                        required>
+                </div>
+
+                <div>
+                    <label for="reset-password-confirm" class="block text-sm font-medium text-gray-700">Confirm New
+                        Password</label>
+                    <input type="password" id="reset-password-confirm"
+                        class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500"
+                        required>
+                </div>
+
+                <button type="submit"
+                    class="w-full theme-orange text-white font-bold p-3 rounded-lg text-lg hover:bg-orange-600 transition shadow clickable">Set
+                    New Password</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="booking-history-modal"
+        class="modal fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center p-4 z-[100] hidden opacity-0">
+        <div
+            class="modal-content bg-white w-full max-w-4xl p-8 rounded-2xl shadow-lg transform scale-95 relative max-h-[90vh] flex flex-col">
+            <button
+                class="modal-close absolute top-4 right-4 text-gray-400 hover:text-gray-800 text-3xl leading-none clickable">&times;</button>
+            <h2 class="text-2xl font-bold text-center mb-6">My Booking History</h2>
+            <div id="booking-history-container" class="overflow-y-auto space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-700 border-b pb-2">Upcoming</h3>
+                    <div id="upcoming-bookings-container" class="space-y-4 pt-4"></div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-700 border-b pb-2">Finished & Cancelled</h3>
+                    <div id="finished-bookings-container" class="space-y-4 pt-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="booking-details-modal"
+        class="modal fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center p-4 z-[101] hidden opacity-0">
+        <div
+            class="modal-content bg-white w-full max-w-2xl p-8 rounded-2xl shadow-lg transform scale-95 relative max-h-[90vh] flex flex-col">
+            <div class="relative flex items-center justify-center mb-6">
+                <button id="back-to-history-btn" class="absolute left-0 p-2 rounded-full hover:bg-gray-100 transition"
+                    title="Back to Booking History">
+                    <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                </button>
+                <h2 class="text-2xl font-bold text-center">Booking Details</h2>
+            </div>
+            <div id="booking-details-container" class="overflow-y-auto">
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-[200] w-full max-w-sm space-y-3"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/cferdinandi/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="locations.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

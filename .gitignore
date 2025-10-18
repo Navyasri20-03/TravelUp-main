@@ -1,0 +1,23 @@
+# Editor-specific files
+.vscode/
+
+# Backup files
+backup/
+*~
+
+# Compressed node modules
+.node_modules.zip
+
+# Log files
+logs/
+*.log
+
+# Environment variables
+backend/.env
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Scraped data
+data/
